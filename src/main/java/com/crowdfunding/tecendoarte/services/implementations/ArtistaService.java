@@ -205,7 +205,6 @@ public class ArtistaService implements ArtistaServiceInterface {
                 .idImagem(imagem.getIdImagem())
                 .dadosImagemBase64(Base64.getEncoder().encodeToString(imagem.getDadosImagem())) // CORRIGIDO AQUI
                 .descricao(imagem.getDescricao())
-                .projetoId(imagem.getProjeto() != null ? imagem.getProjeto().getIdProjeto() : null)
                 .build())
             .toList();
     }

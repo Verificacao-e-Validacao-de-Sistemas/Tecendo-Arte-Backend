@@ -29,4 +29,7 @@ public class Imagem {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_artista")
     private Artista artista;
+
+    @Column(name = "tipo_mime")
+    private String tipoMime;
 }

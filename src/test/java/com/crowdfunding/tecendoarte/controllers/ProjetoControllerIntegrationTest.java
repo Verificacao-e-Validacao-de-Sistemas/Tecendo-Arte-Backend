@@ -10,7 +10,6 @@ import com.crowdfunding.tecendoarte.repositories.ArtistaRepository;
 import com.crowdfunding.tecendoarte.repositories.ContaRepository;
 import com.crowdfunding.tecendoarte.repositories.ProjetoRepository;
 import com.crowdfunding.tecendoarte.repositories.UsuarioRepository;
-import com.crowdfunding.tecendoarte.services.implementations.ProjetoService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -32,7 +31,6 @@ import java.util.Map;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 
 @SpringBootTest
@@ -56,9 +54,6 @@ class ProjetoControllerIntegrationTest {
     private UsuarioRepository usuarioRepository;
 
     @Autowired
-    private ProjetoService projetoService;
-
-    @Autowired
     private PasswordEncoder passwordEncoder;
 
     @Autowired
@@ -73,7 +68,7 @@ class ProjetoControllerIntegrationTest {
 
         projetoRepository.deleteAll();
         artistaRepository.deleteAll();
-        usuarioRepository.deleteAll(); // Adicionado para garantir que a tabela USUARIO seja limpa antes da CONTA
+        usuarioRepository.deleteAll();
         contaRepository.deleteAll();
 
         mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext)
@@ -271,4 +266,136 @@ class ProjetoControllerIntegrationTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.message").value("Artista não encontrado"));
     }
+    
+    @Test
+    void deveAdicionarImagensAoProjetoComSucesso() throws Exception {
+        Projeto projeto = Projeto.builder()
+                .titulo("Projeto Imagem")
+                .descricaoProjeto("Desc")
+                .meta(500.0)
+                .tipoArte(TipoArte.PINTURA)
+                .artista(artista)
+                .dataCriacao(LocalDate.now())
+                .status(StatusProjeto.AGUARDANDO_AVALIACAO)
+                .valorArrecadado(0.0)
+                .build();
+        projeto = projetoRepository.save(projeto);
+
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(artista.getConta().getEmail(), null, List.of())
+        );
+
+        String imagensJson = "[{\"dadosImagemBase64\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/wIAAgMBApUAAAAASUVORK5CYII=\",\"descricao\":\"Imagem de teste\"}]";
+
+        mockMvc.perform(post("/projetos/" + projeto.getIdProjeto() + "/imagens")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(imagensJson))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.imagens[0].descricao").value("Imagem de teste"))
+                .andExpect(jsonPath("$.imagens[0].idImagem").exists());
+        }
+
+    @Test
+    void deveRetornarNotFoundAoAdicionarImagensEmProjetoInexistente() throws Exception {
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(artista.getConta().getEmail(), null, List.of())
+        );
+
+        String imagensJson = "[{\"dadosImagemBase64\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/wIAAgMBApUAAAAASUVORK5CYII=\",\"descricao\":\"Imagem de teste\"}]";
+
+        mockMvc.perform(post("/projetos/99999/imagens")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(imagensJson))
+                .andExpect(status().isNotFound());
+        }
+
+    @Test
+    void deveRetornarForbiddenAoAdicionarImagensEmProjetoDeOutroArtista() throws Exception {
+        // Cria outro artista e projeto
+        Conta outraConta = Conta.builder()
+                .nome("Outro Artista")
+                .email("outro@exemplo.com")
+                .senha(passwordEncoder.encode("senha123"))
+                .tipoConta(TipoConta.ARTISTA)
+                .build();
+        outraConta = contaRepository.save(outraConta);
+
+        Artista outroArtista = Artista.builder()
+                .conta(outraConta)
+                .descricao("Outro artista")
+                .categorias(List.of(TipoArte.PINTURA))
+                .build();
+        outroArtista = artistaRepository.save(outroArtista);
+
+        Projeto projetoDeOutro = Projeto.builder()
+                .titulo("Projeto Outro")
+                .descricaoProjeto("Desc")
+                .meta(500.0)
+                .tipoArte(TipoArte.PINTURA)
+                .artista(outroArtista)
+                .dataCriacao(LocalDate.now())
+                .status(StatusProjeto.AGUARDANDO_AVALIACAO)
+                .valorArrecadado(0.0)
+                .build();
+        projetoDeOutro = projetoRepository.save(projetoDeOutro);
+
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(artista.getConta().getEmail(), null, List.of())
+        );
+
+        String imagensJson = "[{\"dadosImagemBase64\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/wIAAgMBApUAAAAASUVORK5CYII=\",\"descricao\":\"Imagem de teste\"}]";
+
+        mockMvc.perform(post("/projetos/" + projetoDeOutro.getIdProjeto() + "/imagens")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(imagensJson))
+                .andExpect(status().isForbidden());
+        }
+
+    @Test
+    void deveRetornarErroAoAdicionarImagemComBase64Invalido() throws Exception {
+        Projeto projeto = Projeto.builder()
+                .titulo("Projeto Base64")
+                .descricaoProjeto("Desc")
+                .meta(500.0)
+                .tipoArte(TipoArte.PINTURA)
+                .artista(artista)
+                .dataCriacao(LocalDate.now())
+                .status(StatusProjeto.AGUARDANDO_AVALIACAO)
+                .valorArrecadado(0.0)
+                .build();
+        projeto = projetoRepository.save(projeto);
+
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(artista.getConta().getEmail(), null, List.of())
+        );
+
+        String imagensJson = "[{\"dadosImagemBase64\":\"base64_invalido\",\"descricao\":\"Imagem inválida\"}]";
+
+        mockMvc.perform(post("/projetos/" + projeto.getIdProjeto() + "/imagens")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(imagensJson))
+                .andExpect(status().isBadRequest());
+        }
+
+    @Test
+    void deveRetornarForbiddenAoAdicionarImagensSemAutenticacao() throws Exception {
+        Projeto projeto = Projeto.builder()
+                .titulo("Projeto Sem Auth")
+                .descricaoProjeto("Desc")
+                .meta(500.0)
+                .tipoArte(TipoArte.PINTURA)
+                .artista(artista)
+                .dataCriacao(LocalDate.now())
+                .status(StatusProjeto.AGUARDANDO_AVALIACAO)
+                .valorArrecadado(0.0)
+                .build();
+        projeto = projetoRepository.save(projeto);
+
+        String imagensJson = "[{\"dadosImagemBase64\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/wIAAgMBApUAAAAASUVORK5CYII=\",\"descricao\":\"Imagem de teste\"}]";
+
+        mockMvc.perform(post("/projetos/" + projeto.getIdProjeto() + "/imagens")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(imagensJson))
+                .andExpect(status().isForbidden()); // ou .isUnauthorized() dependendo da config
+        }
 }

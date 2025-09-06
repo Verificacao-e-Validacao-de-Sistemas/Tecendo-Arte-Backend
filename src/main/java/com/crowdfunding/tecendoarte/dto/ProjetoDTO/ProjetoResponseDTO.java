@@ -1,7 +1,9 @@
 package com.crowdfunding.tecendoarte.dto.ProjetoDTO;
 
 import java.time.LocalDate;
+import java.util.List;
 
+import com.crowdfunding.tecendoarte.dto.ImagemDTO.ImagemResponseDTO;
 import com.crowdfunding.tecendoarte.models.enums.StatusProjeto;
 import com.crowdfunding.tecendoarte.models.enums.TipoArte;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -40,4 +42,7 @@ public class ProjetoResponseDTO {
 
     @JsonProperty("nomeArtista")
     private String nomeArtista;
+
+    @JsonProperty("imagens")
+    private List<ImagemResponseDTO> imagens;
 }

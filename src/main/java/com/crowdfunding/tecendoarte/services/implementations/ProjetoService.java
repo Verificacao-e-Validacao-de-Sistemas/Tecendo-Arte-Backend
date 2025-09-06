@@ -1,8 +1,11 @@
 package com.crowdfunding.tecendoarte.services.implementations;
 
+import com.crowdfunding.tecendoarte.dto.ImagemDTO.ImagemRequestDTO;
+import com.crowdfunding.tecendoarte.dto.ImagemDTO.ImagemResponseDTO;
 import com.crowdfunding.tecendoarte.dto.ProjetoDTO.ProjetoRequestDTO;
 import com.crowdfunding.tecendoarte.dto.ProjetoDTO.ProjetoResponseDTO;
 import com.crowdfunding.tecendoarte.models.Artista;
+import com.crowdfunding.tecendoarte.models.Imagem;
 import com.crowdfunding.tecendoarte.models.Projeto;
 import com.crowdfunding.tecendoarte.models.enums.StatusProjeto;
 import com.crowdfunding.tecendoarte.repositories.ArtistaRepository;
@@ -12,10 +15,12 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.time.LocalDate;
+import java.util.Base64;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -42,8 +47,20 @@ public class ProjetoService implements ProjetoServiceInterface {
                 .valorArrecadado(0.0)
                 .build();
 
-        projeto = projetoRepository.save(projeto);
-        return toResponseDTO(projeto);
+        if (dto.getImagens() != null && !dto.getImagens().isEmpty()) {
+            List<Imagem> imagens = dto.getImagens().stream()
+                .map(imgDto -> Imagem.builder()
+                    .dadosImagem(Base64.getDecoder().decode(imgDto.getDadosImagemBase64()))
+                    .descricao(imgDto.getDescricao())
+                    .tipoMime(imgDto.getTipoMime())
+                    .projeto(projeto)
+                    .build())
+                .collect(Collectors.toList());
+            projeto.setImagens(imagens);
+        }
+
+        Projeto projetoSalvo = projetoRepository.save(projeto);
+        return toResponseDTO(projetoSalvo);
     }
 
     @Transactional
@@ -51,7 +68,7 @@ public class ProjetoService implements ProjetoServiceInterface {
         Projeto projeto = buscarProjetoPorId(idProjeto);
 
         if (!projeto.getArtista().getId().equals(idArtistaAutenticado)) {
-            throw new IllegalArgumentException("Você só pode deletar projetos do seu próprio usuário.");
+            throw new AccessDeniedException("Você não tem permissão para modificar este projeto.");
         }
 
         projetoRepository.delete(projeto);
@@ -63,7 +80,7 @@ public class ProjetoService implements ProjetoServiceInterface {
         Projeto projeto = buscarProjetoPorId(idProjeto);
 
         if (!projeto.getArtista().getId().equals(idArtistaAutenticado)) {
-            throw new IllegalArgumentException("Você só pode atualizar projetos do seu próprio usuário.");
+            throw new AccessDeniedException("Você não tem permissão para modificar este projeto.");
         }
 
         projeto.setTitulo(dto.getTitulo());
@@ -107,6 +124,27 @@ public class ProjetoService implements ProjetoServiceInterface {
                 .collect(Collectors.toList());
     }
 
+    @Transactional
+    public ProjetoResponseDTO adicionarImagensAoProjeto(Long idProjeto, List<ImagemRequestDTO> imagensDto, Long idArtistaAutenticado) {
+        Projeto projeto = buscarProjetoPorId(idProjeto);
+
+        if (!projeto.getArtista().getId().equals(idArtistaAutenticado)) {
+            throw new AccessDeniedException("Você não tem permissão para modificar este projeto.");
+        }
+
+        for (ImagemRequestDTO dto : imagensDto) {
+            byte[] dadosImagem = Base64.getDecoder().decode(dto.getDadosImagemBase64());
+            Imagem imagem = Imagem.builder()
+                .dadosImagem(dadosImagem)
+                .descricao(dto.getDescricao())
+                .projeto(projeto)
+                .build();
+            projeto.getImagens().add(imagem);
+        }
+        projeto = projetoRepository.save(projeto);
+        return toResponseDTO(projeto);
+    }
+
     public Long getIdArtistaAutenticado() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = (String) authentication.getPrincipal();
@@ -116,6 +154,15 @@ public class ProjetoService implements ProjetoServiceInterface {
     }
 
     private ProjetoResponseDTO toResponseDTO(Projeto projeto) {
+        List<ImagemResponseDTO> imagensDTO = projeto.getImagens().stream()
+        .map(imagem -> ImagemResponseDTO.builder()
+            .idImagem(imagem.getIdImagem())
+            .dadosImagemBase64(Base64.getEncoder().encodeToString(imagem.getDadosImagem()))
+            .descricao(imagem.getDescricao())
+            .tipoMime(imagem.getTipoMime())
+            .build())
+        .toList();
+        
         return ProjetoResponseDTO.builder()
                 .idProjeto(projeto.getIdProjeto())
                 .titulo(projeto.getTitulo())
@@ -126,6 +173,7 @@ public class ProjetoService implements ProjetoServiceInterface {
                 .status(projeto.getStatus())
                 .tipoArte(projeto.getTipoArte())
                 .nomeArtista(projeto.getArtista().getConta().getNome())
+                .imagens(imagensDTO)
                 .build();
     }
 }

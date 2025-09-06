@@ -1,5 +1,8 @@
 package com.crowdfunding.tecendoarte.dto.ProjetoDTO;
 
+import java.util.List;
+
+import com.crowdfunding.tecendoarte.dto.ImagemDTO.ImagemRequestDTO;
 import com.crowdfunding.tecendoarte.models.enums.TipoArte;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -28,4 +31,7 @@ public class ProjetoRequestDTO {
     @JsonProperty("tipoArte")
     @NotNull(message = "O tipo de arte é obrigatório")
     private TipoArte tipoArte;
+
+    @JsonProperty("imagens")
+    private List<ImagemRequestDTO> imagens;
 }

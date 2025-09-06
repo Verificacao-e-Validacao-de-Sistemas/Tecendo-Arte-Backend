@@ -20,6 +20,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import org.springframework.security.access.AccessDeniedException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -132,7 +133,7 @@ class ProjetoServiceTest {
 
         when(projetoRepository.findById(anyLong())).thenReturn(Optional.of(projeto));
 
-        assertThrows(IllegalArgumentException.class,
+        assertThrows(AccessDeniedException.class,
                 () -> projetoService.atualizaProjeto(1L, projetoRequestDTO, outroArtista.getId()));
     }
 
@@ -162,7 +163,7 @@ class ProjetoServiceTest {
 
         when(projetoRepository.findById(anyLong())).thenReturn(Optional.of(projeto));
 
-        assertThrows(IllegalArgumentException.class, () -> projetoService.deletaProjeto(1L, outroArtista.getId()));
+        assertThrows(AccessDeniedException.class, () -> projetoService.deletaProjeto(1L, outroArtista.getId()));
     }
 
     @Test

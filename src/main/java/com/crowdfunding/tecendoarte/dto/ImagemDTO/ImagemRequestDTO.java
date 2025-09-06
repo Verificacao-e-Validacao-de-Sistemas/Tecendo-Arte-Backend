@@ -1,5 +1,8 @@
 package com.crowdfunding.tecendoarte.dto.ImagemDTO;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 @Data
@@ -7,7 +10,14 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ImagemRequestDTO {
-    private String dadosImagemBase64; // Conteúdo da imagem em base64
-    private String descricao;
-    private Long projetoId;
+
+    @JsonProperty("dadosImagemBase64")
+    @NotBlank(message = "O conteúdo da imagem é obrigatório")
+    private String dadosImagemBase64;
+
+    @JsonProperty("descricao")
+    private String descricao; 
+
+    @JsonProperty("tipoMime")
+    private String tipoMime; 
 }
