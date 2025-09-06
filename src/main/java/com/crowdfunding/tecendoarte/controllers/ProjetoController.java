@@ -1,5 +1,6 @@
 package com.crowdfunding.tecendoarte.controllers;
 
+import com.crowdfunding.tecendoarte.dto.ImagemDTO.ImagemRequestDTO;
 import com.crowdfunding.tecendoarte.dto.ProjetoDTO.ProjetoRequestDTO;
 import com.crowdfunding.tecendoarte.dto.ProjetoDTO.ProjetoResponseDTO;
 import com.crowdfunding.tecendoarte.services.implementations.ProjetoService;
@@ -149,12 +150,12 @@ public class ProjetoController {
     }
 
     @Operation(
-    summary = "Consultar projetos de um artista pelo nome",
-    description = "Permite ao público geral consultar todos os projetos de um artista pelo nome.",
-    responses = {
-        @ApiResponse(responseCode = "200", description = "Lista de projetos do artista"),
-        @ApiResponse(responseCode = "404", description = "Artista não encontrado")
-    }
+        summary = "Consultar projetos de um artista pelo nome",
+        description = "Permite ao público geral consultar todos os projetos de um artista pelo nome.",
+        responses = {
+            @ApiResponse(responseCode = "200", description = "Lista de projetos do artista"),
+            @ApiResponse(responseCode = "404", description = "Artista não encontrado")
+        }
     )
     @GetMapping("/consultar-por-artista")
     public ResponseEntity<?> consultarProjetosPorArtista(@RequestParam String nomeArtista) {
@@ -165,5 +166,25 @@ public class ProjetoController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body(java.util.Map.of("message", "Artista não encontrado"));
         }
+    }
+
+    @Operation(
+        summary = "Adicionar imagens a um projeto",
+        description = "Permite que o artista autenticado adicione uma ou mais imagens a um projeto já existente. As imagens devem ser enviadas em base64.",
+        security = @SecurityRequirement(name = "bearerAuth"),
+        responses = {
+            @ApiResponse(responseCode = "200", description = "Imagens adicionadas ao projeto com sucesso"),
+            @ApiResponse(responseCode = "400", description = "Dados inválidos"),
+            @ApiResponse(responseCode = "403", description = "Acesso negado - projeto não pertence ao artista autenticado"),
+            @ApiResponse(responseCode = "404", description = "Projeto ou artista não encontrado"),
+            @ApiResponse(responseCode = "500", description = "Erro interno do servidor")
+        }
+    )
+    @PostMapping("/{idProjeto}/imagens")
+    public ResponseEntity<ProjetoResponseDTO> adicionarImagensAoProjeto(@PathVariable Long idProjeto,
+        @RequestBody List<ImagemRequestDTO> imagensDto) {
+        Long idArtistaAutenticado = projetoService.getIdArtistaAutenticado();
+        ProjetoResponseDTO response = projetoService.adicionarImagensAoProjeto(idProjeto, imagensDto, idArtistaAutenticado);
+        return ResponseEntity.ok(response);
     }
 }

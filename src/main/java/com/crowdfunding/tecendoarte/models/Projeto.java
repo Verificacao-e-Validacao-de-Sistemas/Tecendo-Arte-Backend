@@ -53,7 +53,6 @@ public class Projeto {
     @JoinColumn(name = "id_validator")
     private Administrador validator;
 
-    //Iremos guardar a URL da imagem
     @OneToMany(mappedBy = "projeto", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<Imagem> imagens = new ArrayList<>();

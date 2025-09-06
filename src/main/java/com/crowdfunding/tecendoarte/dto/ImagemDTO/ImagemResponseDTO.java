@@ -1,5 +1,7 @@
 package com.crowdfunding.tecendoarte.dto.ImagemDTO;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import lombok.*;
 
 @Data
@@ -7,8 +9,16 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ImagemResponseDTO {
+    
+    @JsonProperty("idImagem")
     private Long idImagem;
-    private String dadosImagemBase64; // Conteúdo da imagem em base64
+
+    @JsonProperty("dadosImagemBase64")
+    private String dadosImagemBase64;
+
+    @JsonProperty("descricao")
     private String descricao;
-    private Long projetoId;
+
+    @JsonProperty("tipoMime")
+    private String tipoMime;
 }
