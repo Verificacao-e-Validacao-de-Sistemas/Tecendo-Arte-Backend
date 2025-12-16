@@ -1,0 +1,56 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1765855023769,83,GET /v3/api-docs,200,,Teste API Docs (GET) 5-1,text,false,Test failed: URL expected to match /200/,25853,122,1,8,http://localhost:8080/v3/api-docs,69,0,42
+1765855023769,83,POST /api/admin/dev/create,400,,Criar Admin (Setup) 2-1,text,false,,448,247,1,8,http://localhost:8080/api/admin/dev/create,69,0,42
+1765855023769,311,Login Usuário,200,,Grupo de Usuários - Login 1-1,text,true,,664,265,1,8,http://localhost:8080/api/admin/login,309,0,42
+1765855023769,311,POST /api/admin/login - Senha Errada (401),401,,Teste de Erro - Login Inválido 4-1,text,false,Test failed: URL expected to match /401/,433,230,1,8,http://localhost:8080/api/admin/login,310,0,42
+1765855023769,315,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-2,text,true,,664,227,6,7,http://localhost:8080/api/admin/login,314,0,42
+1765855023769,321,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-1,text,true,,664,227,5,6,http://localhost:8080/api/admin/login,317,0,42
+1765855023815,275,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-4,text,true,,664,227,5,6,http://localhost:8080/api/admin/login,273,0,2
+1765855023768,330,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-3,text,true,,664,227,3,4,http://localhost:8080/api/admin/login,329,0,42
+1765855024084,20,POST /api/admin/login - Email Inválido (404),404,,Teste de Erro - Login Inválido 4-1,text,false,Test failed: URL expected to match /404/,447,231,1,3,http://localhost:8080/api/admin/login,19,0,2
+1765855023923,319,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-5,text,true,,664,227,4,4,http://localhost:8080/api/admin/login,318,0,21
+1765855024023,292,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-6,text,true,,664,227,4,4,http://localhost:8080/api/admin/login,291,0,2
+1765855024116,273,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-7,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,273,0,2
+1765855024218,253,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-8,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,253,0,2
+1765855024317,215,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-9,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,215,0,1
+1765855024416,190,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-10,text,true,,664,227,2,2,http://localhost:8080/api/admin/login,190,0,1
+1765855024515,175,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-11,text,true,,664,227,2,2,http://localhost:8080/api/admin/login,175,0,1
+1765855024616,188,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-12,text,true,,664,227,2,2,http://localhost:8080/api/admin/login,185,0,1
+1765855024714,252,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-13,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,251,0,1
+1765855024816,286,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-14,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,285,0,2
+1765855024916,294,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-15,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,293,0,2
+1765855025016,287,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-16,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,287,0,2
+1765855025115,320,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-17,text,true,,664,227,4,4,http://localhost:8080/api/admin/login,320,0,2
+1765855025215,366,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-18,text,true,,664,227,4,4,http://localhost:8080/api/admin/login,364,0,1
+1765855025315,370,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-19,text,true,,664,227,4,4,http://localhost:8080/api/admin/login,370,0,1
+1765855025417,348,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-20,text,true,,664,227,4,4,http://localhost:8080/api/admin/login,348,0,2
+1765855025523,296,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-21,text,true,,664,227,4,4,http://localhost:8080/api/admin/login,296,0,3
+1765855025616,246,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-22,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,246,0,2
+1765855025716,210,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-23,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,209,0,1
+1765855025815,178,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-24,text,true,,664,227,2,2,http://localhost:8080/api/admin/login,178,0,1
+1765855025914,168,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-25,text,true,,664,227,2,2,http://localhost:8080/api/admin/login,167,0,1
+1765855026014,159,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-26,text,true,,664,227,2,2,http://localhost:8080/api/admin/login,158,0,0
+1765855026114,164,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-27,text,true,,664,227,2,2,http://localhost:8080/api/admin/login,163,0,1
+1765855026213,214,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-28,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,213,0,1
+1765855026315,253,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-29,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,252,0,2
+1765855026414,266,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-30,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,265,0,2
+1765855026515,261,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-31,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,260,0,1
+1765855026615,247,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-32,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,247,0,2
+1765855026715,218,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-33,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,218,0,1
+1765855026814,190,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-34,text,true,,664,227,2,2,http://localhost:8080/api/admin/login,190,0,2
+1765855026914,168,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-35,text,true,,664,227,2,2,http://localhost:8080/api/admin/login,168,0,1
+1765855027015,157,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-36,text,true,,664,227,2,2,http://localhost:8080/api/admin/login,157,0,1
+1765855027113,156,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-37,text,true,,664,227,2,2,http://localhost:8080/api/admin/login,155,0,0
+1765855027214,157,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-38,text,true,,664,227,2,2,http://localhost:8080/api/admin/login,157,0,0
+1765855027315,209,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-39,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,208,0,1
+1765855027416,248,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-40,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,247,0,2
+1765855027514,258,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-41,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,257,0,1
+1765855027616,295,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-42,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,294,0,2
+1765855027716,292,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-43,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,291,0,2
+1765855027816,292,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-44,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,292,0,2
+1765855027917,296,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-45,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,294,0,2
+1765855028019,294,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-46,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,293,0,2
+1765855028116,284,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-47,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,283,0,2
+1765855028216,263,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-48,text,true,,664,227,3,3,http://localhost:8080/api/admin/login,262,0,2
+1765855028316,210,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-49,text,true,,664,227,2,2,http://localhost:8080/api/admin/login,209,0,2
+1765855028415,167,POST /api/admin/login - 50 Users,200,,Teste de Carga - 50 Usuários 3-50,text,true,,664,227,1,1,http://localhost:8080/api/admin/login,166,0,1
